@@ -1,175 +1,209 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>MEDSOMA - El Futuro de la Medicina</title>
-    <link rel="stylesheet" href="styles.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#007BFF',
+                        secondary: '#0056b3',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Estilos específicos para efectos que Tailwind maneja mejor con CSS puro */
+        .hero-bg-gradient {
+            background: radial-gradient(circle at top right, #e0f2fe 0%, transparent 40%),
+                        radial-gradient(circle at bottom left, #f0f9ff 0%, transparent 40%);
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+    </style>
 </head>
-<body>
+<body class="font-sans text-slate-600 antialiased bg-slate-50">
+    <!-- Interactive Particles Layer -->
+    <div id="particles-js" class="fixed inset-0 z-0"></div>
+    
     <!-- Glassmorphic Navigation -->
-    <nav class="navbar" id="navbar">
-        <div class="container nav-container">
-            <div class="logo">
-                <img src="img/medsomapng.png" alt="Medsoma Logo" class="logo-img">
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 bg-slate-50 py-4">
+        <div class="container mx-auto px-6 flex justify-between items-center">
+            <div class="logo z-50">
+                <img src="img/medsomapng.png" alt="Medsoma Logo" class="h-16 md:h-20">
             </div>
-            <ul class="nav-links" id="navLinks">
-                <li><a href="#inicio" class="nav-link">Inicio</a></li>
-                <li><a href="#modulos" class="nav-link">Módulos</a></li>
-                <li><a href="#ventajas" class="nav-link">Ventajas</a></li>
-                <li><a href="#stack" class="nav-link">Tecnología</a></li>
-                <li><a href="#contacto" class="nav-link cta-nav">Contacto</a></li>
-            </ul>
-            <button class="menu-toggle" id="menuToggle">
+            
+            <!-- Mobile Menu Button -->
+            <button id="menuToggle" class="md:hidden z-50 text-slate-800 focus:outline-none">
                 <i data-lucide="menu"></i>
             </button>
+
+            <!-- Nav Links -->
+            <ul id="navLinks" class="fixed inset-0 bg-slate-50/95 backdrop-blur-xl z-40 flex flex-col justify-center items-center space-y-8 transform translate-x-full transition-transform duration-300 md:relative md:inset-auto md:bg-transparent md:backdrop-blur-none md:flex-row md:space-y-0 md:space-x-8 md:translate-x-0 md:justify-end">
+                <li><a href="#inicio" class="nav-link text-xl md:text-base font-medium text-slate-800 hover:text-primary transition-colors">Inicio</a></li>
+                <li><a href="#modulos" class="nav-link text-xl md:text-base font-medium text-slate-800 hover:text-primary transition-colors">Módulos</a></li>
+                <li><a href="#ventajas" class="nav-link text-xl md:text-base font-medium text-slate-800 hover:text-primary transition-colors">Ventajas</a></li>
+                <li><a href="#stack" class="nav-link text-xl md:text-base font-medium text-slate-800 hover:text-primary transition-colors">Tecnología</a></li>
+                <li><a href="#contacto" class="nav-link px-6 py-2 bg-primary text-white rounded-full hover:bg-secondary transition-colors shadow-lg shadow-primary/30">Contacto</a></li>
+            </ul>
         </div>
     </nav>
 
     <!-- Hero Section -->
-    <section id="inicio" class="hero">
-        <div class="hero-bg-gradient"></div>
-        <div class="container hero-container">
-            <div class="hero-content">
-                <span class="hero-badge">Medical Society Management System</span>
-                <h1 class="hero-title">El Futuro de la <span class="gradient-text">Medicina</span></h1>
-                <p class="hero-subtitle">Plataforma integral que digitaliza, centraliza y potencia la gestión de sociedades médicas con tecnología de última generación</p>
-                <div class="hero-buttons">
-                    <a href="#contacto" class="btn btn-gradient">
+    <section id="inicio" class="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden z-10 pointer-events-none">
+        <div class="hero-bg-gradient absolute inset-0 -z-10"></div>
+        <div class="container mx-auto px-6 grid lg:grid-cols-2 gap-12 items-center pointer-events-auto">
+            <div class="space-y-8">
+                <span class="inline-block px-4 py-2 bg-blue-50 text-primary rounded-full text-sm font-semibold tracking-wide">Medical Society Management System</span>
+                <h1 class="text-5xl lg:text-6xl font-bold text-slate-900 leading-tight">
+                    El Futuro de la <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-cyan-400">Medicina</span>
+                </h1>
+                <p class="text-lg text-slate-600 leading-relaxed max-w-xl">
+                    Plataforma integral que digitaliza, centraliza y potencia la gestión de sociedades médicas con tecnología de última generación.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <a href="#contacto" class="px-8 py-4 bg-primary text-white rounded-xl font-semibold shadow-lg shadow-primary/30 hover:bg-secondary transition-all flex items-center justify-center gap-2">
                         <span>Solicitar Demo</span>
-                        <i data-lucide="arrow-right"></i>
+                        <i data-lucide="arrow-right" class="w-5 h-5"></i>
                     </a>
-                    <a href="#modulos" class="btn btn-outline">
-                        <i data-lucide="play-circle"></i>
+                    <a href="#modulos" class="px-8 py-4 bg-white text-slate-700 border border-slate-200 rounded-xl font-semibold hover:bg-slate-50 transition-all flex items-center justify-center gap-2">
+                        <i data-lucide="play-circle" class="w-5 h-5"></i>
                         <span>Ver Módulos</span>
                     </a>
                 </div>
-                <div class="hero-stats">
-                    <div class="stat-item">
-                        <i data-lucide="users"></i>
-                        <div>
-                            <div class="stat-number">2,847+</div>
-                            <div class="stat-label">Miembros Activos</div>
-                        </div>
+                <div class="grid grid-cols-3 gap-6 pt-8 border-t border-slate-200">
+                    <div class="space-y-2">
+                        <div class="text-2xl font-bold text-slate-900">2,847+</div>
+                        <div class="text-sm text-slate-500">Miembros Activos</div>
                     </div>
-                    <div class="stat-item">
-                        <i data-lucide="calendar"></i>
-                        <div>
-                            <div class="stat-number">156+</div>
-                            <div class="stat-label">Eventos Realizados</div>
-                        </div>
+                    <div class="space-y-2">
+                        <div class="text-2xl font-bold text-slate-900">156+</div>
+                        <div class="text-sm text-slate-500">Eventos</div>
                     </div>
-                    <div class="stat-item">
-                        <i data-lucide="award"></i>
-                        <div>
-                            <div class="stat-number">98%</div>
-                            <div class="stat-label">Satisfacción</div>
-                        </div>
+                    <div class="space-y-2">
+                        <div class="text-2xl font-bold text-slate-900">98%</div>
+                        <div class="text-sm text-slate-500">Satisfacción</div>
                     </div>
                 </div>
             </div>
-            <div class="hero-visual">
-                <div class="glass-card floating">
-                    <div class="card-header">
-                        <i data-lucide="activity"></i>
-                        <span>Dashboard en Tiempo Real</span>
+            <div class="relative hidden lg:block">
+                <div class="glass-card absolute top-0 right-10 w-64 p-4 rounded-2xl animate-bounce z-20" style="animation-duration: 3s;">
+                    <div class="flex items-center gap-3 mb-3">
+                        <div class="p-2 bg-green-100 text-green-600 rounded-lg"><i data-lucide="activity" class="w-5 h-5"></i></div>
+                        <span class="font-semibold text-sm">Dashboard en Tiempo Real</span>
                     </div>
-                    <div class="mini-chart"></div>
+                    <div class="h-2 bg-slate-100 rounded-full overflow-hidden">
+                        <div class="h-full bg-green-500 w-3/4"></div>
+                    </div>
                 </div>
-                <div class="glass-card floating-delayed">
-                    <div class="card-header">
-                        <i data-lucide="shield-check"></i>
-                        <span>Seguridad Avanzada</span>
+                <div class="glass-card absolute bottom-10 left-10 w-64 p-4 rounded-2xl animate-bounce z-20" style="animation-duration: 4s; animation-delay: 1s;">
+                    <div class="flex items-center gap-3 mb-3">
+                        <div class="p-2 bg-blue-100 text-blue-600 rounded-lg"><i data-lucide="shield-check" class="w-5 h-5"></i></div>
+                        <span class="font-semibold text-sm">Seguridad Avanzada</span>
                     </div>
-                    <div class="security-indicator"></div>
+                    <div class="flex gap-1">
+                        <div class="h-2 w-2 bg-blue-500 rounded-full"></div>
+                        <div class="h-2 w-2 bg-blue-500 rounded-full"></div>
+                        <div class="h-2 w-2 bg-blue-500 rounded-full"></div>
+                    </div>
+                </div>
+                <div class="relative z-10 rounded-2xl shadow-2xl overflow-hidden border-4 border-white/50 mx-auto w-4/5">
+                    <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=800&q=80" alt="Dashboard Preview" class="object-cover w-full h-full">
                 </div>
             </div>
         </div>
     </section>
 
     <!-- Modules Section -->
-    <section id="modulos" class="modules">
-        <div class="container">
-            <div class="section-header">
-                <span class="section-badge">Arquitectura Modular</span>
-                <h2 class="section-title">Módulos de la Plataforma</h2>
-                <p class="section-description">Sistema completo diseñado para cubrir cada aspecto vital de una sociedad médica moderna</p>
+    <section id="modulos" class="py-20 bg-white relative z-10">
+        <div class="container mx-auto px-6">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-primary font-semibold tracking-wide uppercase text-sm">Arquitectura Modular</span>
+                <h2 class="text-3xl md:text-4xl font-bold text-slate-900 mt-2 mb-4">Módulos de la Plataforma</h2>
+                <p class="text-slate-600">Sistema completo diseñado para cubrir cada aspecto vital de una sociedad médica moderna</p>
             </div>
-            <div class="modules-grid">
-                <div class="module-card" data-animate>
-                    <div class="module-icon">
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Module Cards -->
+                <div class="group p-8 bg-slate-50 rounded-2xl hover:bg-white hover:shadow-xl transition-all duration-300 border border-slate-100 opacity-0 translate-y-8" data-animate>
+                    <div class="w-12 h-12 bg-blue-100 text-primary rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
                         <i data-lucide="layout-dashboard"></i>
                     </div>
-                    <h3>Panel de Administración</h3>
-                    <p>Métricas en tiempo real, control centralizado y visualización geográfica de miembros</p>
-                    <ul class="module-list">
-                        <li><i data-lucide="check"></i> Dashboard inteligente</li>
-                        <li><i data-lucide="check"></i> Mapas dinámicos</li>
-                        <li><i data-lucide="check"></i> Roles de acceso</li>
+                    <h3 class="text-xl font-bold text-slate-900 mb-3">Panel de Administración</h3>
+                    <p class="text-slate-600 mb-6 text-sm">Métricas en tiempo real, control centralizado y visualización geográfica.</p>
+                    <ul class="space-y-2 text-sm text-slate-500">
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-green-500"></i> Dashboard inteligente</li>
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-green-500"></i> Mapas dinámicos</li>
                     </ul>
                 </div>
-                <div class="module-card" data-animate>
-                    <div class="module-icon">
+                <div class="group p-8 bg-slate-50 rounded-2xl hover:bg-white hover:shadow-xl transition-all duration-300 border border-slate-100 opacity-0 translate-y-8" data-animate>
+                    <div class="w-12 h-12 bg-blue-100 text-primary rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
                         <i data-lucide="graduation-cap"></i>
                     </div>
-                    <h3>Gestión de Eventos</h3>
-                    <p>Ciclo completo de eventos académicos con control de cupos y trabajos científicos</p>
-                    <ul class="module-list">
-                        <li><i data-lucide="check"></i> Congresos y talleres</li>
-                        <li><i data-lucide="check"></i> Inscripción automatizada</li>
-                        <li><i data-lucide="check"></i> Revisión de abstracts</li>
+                    <h3 class="text-xl font-bold text-slate-900 mb-3">Gestión de Eventos</h3>
+                    <p class="text-slate-600 mb-6 text-sm">Ciclo completo de eventos académicos con control de cupos.</p>
+                    <ul class="space-y-2 text-sm text-slate-500">
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-green-500"></i> Congresos y talleres</li>
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-green-500"></i> Inscripción automatizada</li>
                     </ul>
                 </div>
-                <div class="module-card" data-animate>
-                    <div class="module-icon">
+                <div class="group p-8 bg-slate-50 rounded-2xl hover:bg-white hover:shadow-xl transition-all duration-300 border border-slate-100 opacity-0 translate-y-8" data-animate>
+                    <div class="w-12 h-12 bg-blue-100 text-primary rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
                         <i data-lucide="wallet"></i>
                     </div>
-                    <h3>Tesorería y Finanzas</h3>
-                    <p>Verificación de pagos y contabilidad automatizada con auditoría completa</p>
-                    <ul class="module-list">
-                        <li><i data-lucide="check"></i> Aprobación de pagos</li>
-                        <li><i data-lucide="check"></i> Registro contable</li>
-                        <li><i data-lucide="check"></i> Reportes financieros</li>
+                    <h3 class="text-xl font-bold text-slate-900 mb-3">Tesorería y Finanzas</h3>
+                    <p class="text-slate-600 mb-6 text-sm">Verificación de pagos y contabilidad automatizada.</p>
+                    <ul class="space-y-2 text-sm text-slate-500">
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-green-500"></i> Aprobación de pagos</li>
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-green-500"></i> Reportes financieros</li>
                     </ul>
                 </div>
-                <div class="module-card" data-animate>
-                    <div class="module-icon">
+                <div class="group p-8 bg-slate-50 rounded-2xl hover:bg-white hover:shadow-xl transition-all duration-300 border border-slate-100 opacity-0 translate-y-8" data-animate>
+                    <div class="w-12 h-12 bg-blue-100 text-primary rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
                         <i data-lucide="award"></i>
                     </div>
-                    <h3>Certificación Académica</h3>
-                    <p>Emisión automatizada de certificados digitales con validación institucional</p>
-                    <ul class="module-list">
-                        <li><i data-lucide="check"></i> Certificados digitales</li>
-                        <li><i data-lucide="check"></i> Historial de logros</li>
-                        <li><i data-lucide="check"></i> Validación online</li>
+                    <h3 class="text-xl font-bold text-slate-900 mb-3">Certificación Académica</h3>
+                    <p class="text-slate-600 mb-6 text-sm">Emisión automatizada de certificados digitales.</p>
+                    <ul class="space-y-2 text-sm text-slate-500">
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-green-500"></i> Certificados digitales</li>
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-green-500"></i> Validación online</li>
                     </ul>
                 </div>
-                <div class="module-card" data-animate>
-                    <div class="module-icon">
+                <div class="group p-8 bg-slate-50 rounded-2xl hover:bg-white hover:shadow-xl transition-all duration-300 border border-slate-100 opacity-0 translate-y-8" data-animate>
+                    <div class="w-12 h-12 bg-blue-100 text-primary rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
                         <i data-lucide="user-circle"></i>
                     </div>
-                    <h3>Portal del Médico</h3>
-                    <p>Autogestión completa con perfil profesional y seguimiento de membresía</p>
-                    <ul class="module-list">
-                        <li><i data-lucide="check"></i> Perfil profesional</li>
-                        <li><i data-lucide="check"></i> Estado de membresía</li>
-                        <li><i data-lucide="check"></i> Centro de notificaciones</li>
+                    <h3 class="text-xl font-bold text-slate-900 mb-3">Portal del Médico</h3>
+                    <p class="text-slate-600 mb-6 text-sm">Autogestión completa con perfil profesional.</p>
+                    <ul class="space-y-2 text-sm text-slate-500">
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-green-500"></i> Perfil profesional</li>
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-green-500"></i> Estado de membresía</li>
                     </ul>
                 </div>
-                <div class="module-card" data-animate>
-                    <div class="module-icon">
+                <div class="group p-8 bg-slate-50 rounded-2xl hover:bg-white hover:shadow-xl transition-all duration-300 border border-slate-100 opacity-0 translate-y-8" data-animate>
+                    <div class="w-12 h-12 bg-blue-100 text-primary rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
                         <i data-lucide="building-2"></i>
                     </div>
-                    <h3>Directorio Médico</h3>
-                    <p>Catálogo institucional de centros médicos y red de referencias profesionales</p>
-                    <ul class="module-list">
-                        <li><i data-lucide="check"></i> Base de datos institucional</li>
-                        <li><i data-lucide="check"></i> Red de contactos</li>
-                        <li><i data-lucide="check"></i> Referencias profesionales</li>
+                    <h3 class="text-xl font-bold text-slate-900 mb-3">Directorio Médico</h3>
+                    <p class="text-slate-600 mb-6 text-sm">Catálogo institucional de centros médicos.</p>
+                    <ul class="space-y-2 text-sm text-slate-500">
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-green-500"></i> Base de datos</li>
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-green-500"></i> Red de contactos</li>
                     </ul>
                 </div>
             </div>
@@ -177,120 +211,144 @@
     </section>
 
     <!-- Advantages Section -->
-    <section id="ventajas" class="advantages">
-        <div class="container">
-            <div class="section-header">
-                <span class="section-badge">Ventajas Competitivas</span>
-                <h2 class="section-title">¿Por qué elegir MEDSOMA?</h2>
+    <section id="ventajas" class="py-20 bg-slate-900 text-white relative overflow-hidden z-10">
+        <div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-10"></div>
+        <div id="particles-ventajas" class="absolute inset-0 pointer-events-none"></div>
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="text-center mb-16">
+                <span class="text-blue-400 font-semibold tracking-wide uppercase text-sm">Ventajas Competitivas</span>
+                <h2 class="text-3xl md:text-4xl font-bold mt-2">¿Por qué elegir MEDSOMA?</h2>
             </div>
-            <div class="advantages-grid">
-                <div class="advantage-card" data-animate>
-                    <div class="advantage-icon">
-                        <i data-lucide="database"></i>
+            
+            <div class="relative max-w-4xl mx-auto">
+                <button id="prevBtn" class="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-4 md:-translate-x-12 z-20 p-2 bg-white/10 hover:bg-white/20 rounded-full backdrop-blur-sm transition-colors">
+                    <i data-lucide="chevron-left"></i>
+                </button>
+                
+                <div class="overflow-hidden rounded-2xl bg-white/5 border border-white/10 backdrop-blur-sm">
+                    <div id="sliderTrack" class="flex transition-transform duration-500 ease-out">
+                        <div class="advantage-slide w-full flex-shrink-0 p-12 text-center">
+                            <div class="w-16 h-16 bg-blue-500/20 text-blue-400 rounded-full flex items-center justify-center mx-auto mb-6">
+                                <i data-lucide="database" class="w-8 h-8"></i>
+                            </div>
+                            <h3 class="text-2xl font-bold mb-4">Centralización 360°</h3>
+                            <p class="text-slate-300 text-lg">Reemplaza hojas de cálculo y correos por una base de datos única y relacional.</p>
+                        </div>
+                        <div class="advantage-slide w-full flex-shrink-0 p-12 text-center">
+                            <div class="w-16 h-16 bg-blue-500/20 text-blue-400 rounded-full flex items-center justify-center mx-auto mb-6">
+                                <i data-lucide="trending-up" class="w-8 h-8"></i>
+                            </div>
+                            <h3 class="text-2xl font-bold mb-4">Escalabilidad Nativa</h3>
+                            <p class="text-slate-300 text-lg">Crece desde cientos hasta decenas de miles de miembros sin pérdida de rendimiento.</p>
+                        </div>
+                        <div class="advantage-slide w-full flex-shrink-0 p-12 text-center">
+                            <div class="w-16 h-16 bg-blue-500/20 text-blue-400 rounded-full flex items-center justify-center mx-auto mb-6">
+                                <i data-lucide="sparkles" class="w-8 h-8"></i>
+                            </div>
+                            <h3 class="text-2xl font-bold mb-4">Experiencia Premium</h3>
+                            <p class="text-slate-300 text-lg">Interfaz moderna y responsive con navegación intuitiva para todos los usuarios.</p>
+                        </div>
+                        <div class="advantage-slide w-full flex-shrink-0 p-12 text-center">
+                            <div class="w-16 h-16 bg-blue-500/20 text-blue-400 rounded-full flex items-center justify-center mx-auto mb-6">
+                                <i data-lucide="shield" class="w-8 h-8"></i>
+                            </div>
+                            <h3 class="text-2xl font-bold mb-4">Transparencia Total</h3>
+                            <p class="text-slate-300 text-lg">Auditoría clara de cada transacción facilitando reportes de tesorería.</p>
+                        </div>
                     </div>
-                    <h3>Centralización 360°</h3>
-                    <p>Reemplaza hojas de cálculo y correos por una base de datos única y relacional</p>
                 </div>
-                <div class="advantage-card" data-animate>
-                    <div class="advantage-icon">
-                        <i data-lucide="trending-up"></i>
-                    </div>
-                    <h3>Escalabilidad Nativa</h3>
-                    <p>Crece desde cientos hasta decenas de miles de miembros sin pérdida de rendimiento</p>
-                </div>
-                <div class="advantage-card" data-animate>
-                    <div class="advantage-icon">
-                        <i data-lucide="sparkles"></i>
-                    </div>
-                    <h3>Experiencia Premium</h3>
-                    <p>Interfaz moderna y responsive con navegación intuitiva para todos los usuarios</p>
-                </div>
-                <div class="advantage-card" data-animate>
-                    <div class="advantage-icon">
-                        <i data-lucide="shield"></i>
-                    </div>
-                    <h3>Transparencia Total</h3>
-                    <p>Auditoría clara de cada transacción facilitando reportes de tesorería</p>
-                </div>
+                <button id="nextBtn" class="absolute right-0 top-1/2 -translate-y-1/2 translate-x-4 md:translate-x-12 z-20 p-2 bg-white/10 hover:bg-white/20 rounded-full backdrop-blur-sm transition-colors">
+                    <i data-lucide="chevron-right"></i>
+                </button>
             </div>
+            <div class="flex justify-center gap-2 mt-8" id="sliderDots"></div>
         </div>
     </section>
 
     <!-- Tech Stack Section -->
-    <section id="stack" class="tech-stack">
-        <div class="container">
-            <div class="section-header">
-                <span class="section-badge light">Infraestructura Cloud</span>
-                <h2 class="section-title light">Tecnología de Última Generación</h2>
-                <p class="section-description light">Arquitectura moderna desplegada en la nube con los más altos estándares de seguridad, escalabilidad y disponibilidad</p>
+    <section id="stack" class="py-20 bg-slate-50 relative z-10">
+        <div class="container mx-auto px-6">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-primary font-semibold tracking-wide uppercase text-sm">Infraestructura Cloud</span>
+                <h2 class="text-3xl md:text-4xl font-bold text-slate-900 mt-2 mb-4">Tecnología de Última Generación</h2>
+                <p class="text-slate-600">Arquitectura moderna desplegada en la nube con los más altos estándares.</p>
             </div>
-            <div class="tech-features">
-                <div class="tech-feature" data-animate>
-                    <i data-lucide="cloud"></i>
-                    <h4>Cloud Native</h4>
-                    <p>Infraestructura elástica y escalable en la nube</p>
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="bg-white p-6 rounded-xl shadow-sm hover:shadow-md transition-shadow text-center opacity-0 translate-y-8" data-animate>
+                    <div class="w-12 h-12 mx-auto bg-blue-50 text-primary rounded-full flex items-center justify-center mb-4">
+                        <i data-lucide="cloud"></i>
+                    </div>
+                    <h4 class="font-bold text-slate-900 mb-2">Cloud Native</h4>
+                    <p class="text-sm text-slate-500">Infraestructura elástica y escalable.</p>
                 </div>
-                <div class="tech-feature" data-animate>
-                    <i data-lucide="shield-check"></i>
-                    <h4>Seguridad Enterprise</h4>
-                    <p>Encriptación end-to-end y autenticación avanzada</p>
+                <div class="bg-white p-6 rounded-xl shadow-sm hover:shadow-md transition-shadow text-center opacity-0 translate-y-8" data-animate>
+                    <div class="w-12 h-12 mx-auto bg-blue-50 text-primary rounded-full flex items-center justify-center mb-4">
+                        <i data-lucide="shield-check"></i>
+                    </div>
+                    <h4 class="font-bold text-slate-900 mb-2">Seguridad Enterprise</h4>
+                    <p class="text-sm text-slate-500">Encriptación end-to-end.</p>
                 </div>
-                <div class="tech-feature" data-animate>
-                    <i data-lucide="zap"></i>
-                    <h4>Alto Rendimiento</h4>
-                    <p>Optimización continua y respuesta instantánea</p>
+                <div class="bg-white p-6 rounded-xl shadow-sm hover:shadow-md transition-shadow text-center opacity-0 translate-y-8" data-animate>
+                    <div class="w-12 h-12 mx-auto bg-blue-50 text-primary rounded-full flex items-center justify-center mb-4">
+                        <i data-lucide="zap"></i>
+                    </div>
+                    <h4 class="font-bold text-slate-900 mb-2">Alto Rendimiento</h4>
+                    <p class="text-sm text-slate-500">Respuesta instantánea.</p>
                 </div>
-                <div class="tech-feature" data-animate>
-                    <i data-lucide="refresh-cw"></i>
-                    <h4>Actualizaciones Automáticas</h4>
-                    <p>Siempre con las últimas mejoras y parches de seguridad</p>
+                <div class="bg-white p-6 rounded-xl shadow-sm hover:shadow-md transition-shadow text-center opacity-0 translate-y-8" data-animate>
+                    <div class="w-12 h-12 mx-auto bg-blue-50 text-primary rounded-full flex items-center justify-center mb-4">
+                        <i data-lucide="refresh-cw"></i>
+                    </div>
+                    <h4 class="font-bold text-slate-900 mb-2">Actualizaciones</h4>
+                    <p class="text-sm text-slate-500">Mejoras continuas.</p>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- Contact Section -->
-    <section id="contacto" class="contact">
-        <div class="container">
-            <div class="contact-wrapper">
-                <div class="contact-info">
-                    <h2>Solicita una <span class="gradient-text">Demostración</span></h2>
-                    <p>Descubre cómo MEDSOMA puede transformar la gestión de tu sociedad médica</p>
-                    <div class="contact-features">
-                        <div class="contact-feature">
-                            <i data-lucide="check-circle"></i>
-                            <span>Demo personalizada en 24 horas</span>
+    <section id="contacto" class="py-20 bg-white relative z-10">
+        <div class="container mx-auto px-6">
+            <div class="bg-slate-900 rounded-3xl overflow-hidden shadow-2xl flex flex-col lg:flex-row">
+                <div class="p-10 lg:p-16 lg:w-1/2 text-white flex flex-col justify-center">
+                    <h2 class="text-3xl md:text-4xl font-bold mb-6">Solicita una <span class="text-blue-400">Demostración</span></h2>
+                    <p class="text-slate-300 mb-8 text-lg">Descubre cómo MEDSOMA puede transformar la gestión de tu sociedad médica.</p>
+                    <div class="space-y-4">
+                        <div class="flex items-center gap-3">
+                            <i data-lucide="check-circle" class="text-blue-400"></i>
+                            <span>Demo personalizada </span>
                         </div>
-                        <div class="contact-feature">
-                            <i data-lucide="check-circle"></i>
-                            <span>Soporte técnico dedicado</span>
+                        <div class="flex items-center gap-3">
+                            <i data-lucide="check-circle" class="text-blue-400"></i>
+                            <span>Soporte técnico </span>
                         </div>
-                        <div class="contact-feature">
-                            <i data-lucide="check-circle"></i>
+                        <div class="flex items-center gap-3">
+                            <i data-lucide="check-circle" class="text-blue-400"></i>
                             <span>Implementación guiada</span>
                         </div>
                     </div>
                 </div>
-                <form class="contact-form" id="contactForm">
-                    <div class="form-group">
-                        <label for="name">Nombre Completo</label>
-                        <input type="text" id="name" name="name" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="email">Email Institucional</label>
-                        <input type="email" id="email" name="email" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="organization">Organización</label>
-                        <input type="text" id="organization" name="organization" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="message">Mensaje</label>
-                        <textarea id="message" name="message" rows="4" required></textarea>
-                    </div>
-                    <button type="submit" class="btn btn-gradient full-width">
+                <div class="p-10 lg:p-16 lg:w-1/2 bg-white">
+                    <form id="contactForm" class="space-y-6">
+                        <div>
+                            <label for="name" class="block text-sm font-medium text-slate-700 mb-1">Nombre Completo</label>
+                            <input type="text" id="name" name="name" required class="w-full px-4 py-3 rounded-lg border border-slate-300 focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all">
+                        </div>
+                        <div>
+                            <label for="email" class="block text-sm font-medium text-slate-700 mb-1">Email Institucional</label>
+                            <input type="email" id="email" name="email" required class="w-full px-4 py-3 rounded-lg border border-slate-300 focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all">
+                        </div>
+                        <div>
+                            <label for="organization" class="block text-sm font-medium text-slate-700 mb-1">Organización</label>
+                            <input type="text" id="organization" name="organization" required class="w-full px-4 py-3 rounded-lg border border-slate-300 focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all">
+                        </div>
+                        <div>
+                            <label for="message" class="block text-sm font-medium text-slate-700 mb-1">Mensaje</label>
+                            <textarea id="message" name="message" rows="4" required class="w-full px-4 py-3 rounded-lg border border-slate-300 focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all"></textarea>
+                        </div>
+                        <button type="submit" class="w-full py-4 bg-primary text-white rounded-lg font-bold shadow-lg shadow-primary/30 hover:bg-secondary transition-all flex items-center justify-center gap-2">
                         <span>Enviar Solicitud</span>
-                        <i data-lucide="send"></i>
+                        <i data-lucide="send" class="w-4 h-4"></i>
                     </button>
                 </form>
             </div>
@@ -298,28 +356,30 @@
     </section>
 
     <!-- Footer -->
-    <footer class="footer">
-        <div class="container">
-            <div class="footer-content">
-                <div class="footer-brand">
-                    <img src="img/medsomapng.png" alt="Medsoma Logo" class="logo-img">
-                    <p>Elevando el estándar de la gestión médica hacia la excelencia digital</p>
+    <footer class="bg-slate-50 pt-16 pb-8 border-t border-slate-200 relative z-10">
+        <div class="container mx-auto px-6">
+            <div class="grid md:grid-cols-4 gap-12 mb-12">
+                <div class="col-span-1 md:col-span-2">
+                    <img src="img/medsomapng.png" alt="Medsoma Logo" class="h-8 mb-6 grayscale opacity-70 hover:grayscale-0 hover:opacity-100 transition-all">
+                    <p class="text-slate-500 max-w-xs">Elevando el estándar de la gestión médica hacia la excelencia digital.</p>
                 </div>
-                <div class="footer-links">
-                    <div class="footer-column">
-                        <h4>Producto</h4>
-                        <a href="#modulos">Módulos</a>
-                        <a href="#ventajas">Ventajas</a>
-                        <a href="#stack">Tecnología</a>
-                    </div>
-                    <div class="footer-column">
-                        <h4>Empresa</h4>
-                        <a href="#inicio">Sobre Nosotros</a>
-                        <a href="#contacto">Contacto</a>
-                    </div>
+                <div>
+                    <h4 class="font-bold text-slate-900 mb-4">Producto</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#modulos" class="text-slate-500 hover:text-primary transition-colors">Módulos</a></li>
+                        <li><a href="#ventajas" class="text-slate-500 hover:text-primary transition-colors">Ventajas</a></li>
+                        <li><a href="#stack" class="text-slate-500 hover:text-primary transition-colors">Tecnología</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold text-slate-900 mb-4">Empresa</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#inicio" class="text-slate-500 hover:text-primary transition-colors">Sobre Nosotros</a></li>
+                        <li><a href="#contacto" class="text-slate-500 hover:text-primary transition-colors">Contacto</a></li>
+                    </ul>
                 </div>
             </div>
-            <div class="footer-bottom">
+            <div class="pt-8 border-t border-slate-200 text-center text-slate-400 text-sm">
                 <p>&copy; 2024 MEDSOMA. Todos los derechos reservados.</p>
             </div>
         </div>
